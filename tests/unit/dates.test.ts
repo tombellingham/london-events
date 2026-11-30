@@ -47,6 +47,7 @@ describe("parseDate", () => {
     assert.equal(parseDate("28–29 September 2026"), "2026-09-28");
     assert.equal(parseDate("12-15 July 2027"), "2027-07-12");
     assert.equal(parseDate("28 September–2 October 2026"), "2026-09-28");
+    assert.equal(parseDate("28 Dec - 2 Jan 2027"), "2026-12-28");
   });
   it("infers a missing year relative to now", () => {
     assert.equal(parseDate("Sept 28", NOW), "2026-09-28");

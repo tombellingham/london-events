@@ -213,6 +213,16 @@ export function parseDate(text: string, now: Date = new Date()): string | null {
     if (isValidDate(year, month, day)) return formatDate(year, month, day);
   }
 
+  // Ranges across months ("28 September–2 October 2026"): the year sits on the end, so the start borrows it.
+  m = s.match(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+${MONTH_RE}\\s*[–—-]\\s*(\\d{1,2})(?:st|nd|rd|th)?\\s+${MONTH_RE},?\\s+(\\d{4})\\b`, "i"));
+  if (m) {
+    const day = +m[1];
+    const month = monthNumber(m[2])!;
+    const endMonth = monthNumber(m[4])!;
+    const year = month > endMonth ? +m[5] - 1 : +m[5]; // "28 December–2 January 2027"
+    if (isValidDate(year, month, day)) return formatDate(year, month, day);
+  }
+
   m = s.match(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?(?:\\s+of)?[\\s-]+${MONTH_RE}(?:,?[\\s-]+(\\d{4}))?`, "i"));
   if (m) {
     const day = +m[1];
